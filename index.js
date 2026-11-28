@@ -28,13 +28,13 @@ function createItem(item) {
 	const editButton = clone.querySelector(".to-do__item-button_type_edit");
 
 	textElement.textContent = item;
-	deleteButton.addEventListener('click', (event) => {
+	deleteButton.addEventListener("click", () => {
 		clone.remove();
 		items = getTasksFromDOM();
 		saveTasks(items);
 	});
 
-	duplicateButton.addEventListener('click', (event) => {
+	duplicateButton.addEventListener("click", () => {
 		const itemName = textElement.textContent;
 		const newItem = createItem(itemName);
 		listElement.prepend(newItem);
@@ -42,13 +42,13 @@ function createItem(item) {
 		saveTasks(items);
 	});
 
-	editButton.addEventListener('click', (event) => {
-		textElement.setAttribute('contenteditable', 'true');
+	editButton.addEventListener("click", () => {
+		textElement.setAttribute("contenteditable", "true");
 		textElement.focus();
 	});
 
-	textElement.addEventListener('blur', (event) => {
-		textElement.setAttribute('contenteditable', 'false');
+	textElement.addEventListener("blur", () => {
+		textElement.setAttribute("contenteditable", "false");
 		items = getTasksFromDOM();
 		saveTasks(items);
 	});
@@ -66,7 +66,7 @@ function getTasksFromDOM() {
 }
 
 function saveTasks(tasks) {
-	localStorage.setItem('tasks', JSON.stringify(tasks))
+	localStorage.setItem("tasks", JSON.stringify(tasks));
 }
 
 items = loadTasks();
@@ -75,14 +75,13 @@ items.forEach(element => {
 	listElement.append(taskElement);
 });
 
-
-formElement.addEventListener('submit', (event) => {
+formElement.addEventListener("submit", (event) => {
 	event.preventDefault();
 	const value = inputElement.value;
 	const newTask = createItem(value);
 	listElement.prepend(newTask);
 	items = getTasksFromDOM();
 	saveTasks(items);
-	inputElement.value = '';
+	inputElement.value = "";
 });
 
